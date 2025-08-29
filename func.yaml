@@ -1,8 +1,12 @@
 schema_version: 20180708
-name: inference_fn_direct
-version: 0.0.0
+name: inference_function_v3
+version: 0.0.23
 runtime: python
-build_image: fnproject/python:3.9-dev
-run_image: fnproject/python:3.9
+build_image: fnproject/python:3.11-dev
+run_image: fnproject/python:3.11
 entrypoint: /python/bin/fdk /function/func.py handler
-memory: 256
+memory: 512
+triggers:
+- name: inference_function_v2
+  type: http
+  source: /inference_function_v2
